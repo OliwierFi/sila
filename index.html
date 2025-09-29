@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Treningowy Siła + Masa + Kalistenika</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Plan Treningowy Siła + Masa + Kalistenika</h1>
+            <p class="header__subtitle">5-tygodniowy program treningowy z kalkulatorem progresji</p>
+        </header>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="dashboard">
+            <div class="formula-section">
+                <h2>Wzór na maksymalny ciężar (1RM)</h2>
+                <div class="formula-card">
+                    <code>Max 1RM = (powtórzenia × ciężar × 0.03333) + ciężar</code>
+                </div>
+                <div class="tips">
+                    <h3>Wskazówki progresji:</h3>
+                    <ul id="progression-tips"></ul>
+                </div>
+            </div>
+
+            <div class="days-grid">
+                <div class="day-card" data-day="1" style="--day-color: #FF6B6B">
+                    <div class="day-card__header">
+                        <h3>Dzień 1</h3>
+                        <span class="exercise-count">6 ćwiczeń</span>
+                    </div>
+                    <div class="day-card__content">
+                        <h4>Góra (klatka, plecy, biceps, triceps, barki)</h4>
+                        <div class="muscle-indicators">
+                            <span class="muscle-tag">Klatka</span>
+                            <span class="muscle-tag">Plecy</span>
+                            <span class="muscle-tag">Biceps</span>
+                            <span class="muscle-tag">Triceps</span>
+                            <span class="muscle-tag">Barki</span>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary" onclick="showDay(1)">Przejdź do treningu</button>
+                </div>
+
+                <div class="day-card" data-day="2" style="--day-color: #4ECDC4">
+                    <div class="day-card__header">
+                        <h3>Dzień 2</h3>
+                        <span class="exercise-count">6 ćwiczeń</span>
+                    </div>
+                    <div class="day-card__content">
+                        <h4>Dół (nogi, pośladki, łydki)</h4>
+                        <div class="muscle-indicators">
+                            <span class="muscle-tag">Nogi</span>
+                            <span class="muscle-tag">Pośladki</span>
+                            <span class="muscle-tag">Łydki</span>
+                            <span class="muscle-tag">Brzuch</span>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary" onclick="showDay(2)">Przejdź do treningu</button>
+                </div>
+
+                <div class="day-card" data-day="3" style="--day-color: #45B7D1">
+                    <div class="day-card__header">
+                        <h3>Dzień 3</h3>
+                        <span class="exercise-count">6 ćwiczeń</span>
+                    </div>
+                    <div class="day-card__content">
+                        <h4>Push (klatka, barki, triceps)</h4>
+                        <div class="muscle-indicators">
+                            <span class="muscle-tag">Klatka</span>
+                            <span class="muscle-tag">Barki</span>
+                            <span class="muscle-tag">Triceps</span>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary" onclick="showDay(3)">Przejdź do treningu</button>
+                </div>
+
+                <div class="day-card" data-day="4" style="--day-color: #96CEB4">
+                    <div class="day-card__header">
+                        <h3>Dzień 4</h3>
+                        <span class="exercise-count">6 ćwiczeń</span>
+                    </div>
+                    <div class="day-card__content">
+                        <h4>Pull (plecy, biceps, tył barków)</h4>
+                        <div class="muscle-indicators">
+                            <span class="muscle-tag">Plecy</span>
+                            <span class="muscle-tag">Biceps</span>
+                            <span class="muscle-tag">Tył barków</span>
+                            <span class="muscle-tag">Brzuch</span>
+                        </div>
+                    </div>
+                    <button class="btn btn--primary" onclick="showDay(4)">Przejdź do treningu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day Detail View -->
+        <div id="day-view" class="day-view hidden">
+            <div class="day-header">
+                <button class="btn btn--outline" onclick="showDashboard()">← Powrót do planu</button>
+                <div class="day-header__content">
+                    <h2 id="day-title"></h2>
+                    <p id="day-muscles"></p>
+                </div>
+                <div class="day-navigation">
+                    <button class="btn btn--outline" onclick="navigateDay('prev')">← Poprzedni</button>
+                    <button class="btn btn--outline" onclick="navigateDay('next')">Następny →</button>
+                </div>
+            </div>
+
+            <div class="exercises-container" id="exercises-container">
+                <!-- Exercises will be dynamically loaded here -->
+            </div>
+        </div>
+
+        <!-- Progress Modal -->
+        <div id="progress-modal" class="modal hidden">
+            <div class="modal__overlay" onclick="closeModal()"></div>
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h3>Historia postępów</h3>
+                    <button class="btn btn--outline" onclick="closeModal()">×</button>
+                </div>
+                <div class="modal__body" id="progress-content">
+                    <!-- Progress data will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer Modal -->
+        <div id="timer-modal" class="modal hidden">
+            <div class="modal__overlay" onclick="closeTimer()"></div>
+            <div class="modal__content">
+                <div class="modal__header">
+                    <h3>Timer odpoczynku</h3>
+                    <button class="btn btn--outline" onclick="closeTimer()">×</button>
+                </div>
+                <div class="modal__body">
+                    <div class="timer-display">
+                        <span id="timer-minutes">00</span>:<span id="timer-seconds">00</span>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn--secondary" onclick="setTimer(60)">1 min</button>
+                        <button class="btn btn--secondary" onclick="setTimer(90)">1.5 min</button>
+                        <button class="btn btn--secondary" onclick="setTimer(120)">2 min</button>
+                        <button class="btn btn--secondary" onclick="setTimer(180)">3 min</button>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="btn btn--primary" onclick="startTimer()" id="timer-start">Start</button>
+                        <button class="btn btn--outline" onclick="resetTimer()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
